@@ -1,2 +1,24 @@
-package com.spring.kafka.com.spring.kafka.controller;public class MessageController {
-}
+package com.spring.kafka.com.spring.kafka.controller;
+
+import com.spring.kafka.com.spring.kafka.kafka.KafkaProducer;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("api/kafka")
+public class MessageController {
+    private KafkaProducer kafkaProducer;
+
+    public MessageController(KafkaProducer kafkaProducer) {
+        this.kafkaProducer = kafkaProducer;
+    }
+
+    @GetMapping("publish")
+    public ResponseEntity<String> publish(@RequestParam("message") String message) {
+        kafkaProducer.sendMassage(message);
+        return ResponseEntity.ok("Message Sent to topic");
+    }
+ }
